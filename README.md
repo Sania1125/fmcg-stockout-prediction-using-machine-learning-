@@ -1,5 +1,15 @@
 # Predicting FMCG Stockout Risk Using Machine Learning
 
+## Chronological re-evaluation
+
+The original checked-in results are archived for comparison. The earlier training script slices rows after sorting by store, product and date, and the checked-in processed data has the same date range on both sides of that split. Those results should not be described as chronological.
+
+Run `python evaluate_chronological.py` from the repository root. The new experiment trains on earlier dates, tunes on a later validation period, and scores a final date holdout. It removes seven-day label windows that cross split boundaries. It compares the original-feature Logistic Regression baseline with history-feature Logistic Regression, Decision Tree and Random Forest. The script generates validation scores for the threshold tool and a JSON results file.
+
+[Chronological evaluation results](chronological_evaluation.json) · [Portfolio interpretation](https://sania1125.github.io/Sania-Irshad/artifacts/model-evaluation.html#chronological-results)
+
+The validation-selected Random Forest reduced false alerts at the review-budget operating point but missed more positives. ROC-AUC remained near 0.50 on the later holdout. The Flask app still uses its existing model.
+
 ## Run the app and live analytics
 
 From the repository folder:
@@ -198,7 +208,7 @@ The purpose of comparing multiple models is to determine how different algorithm
 
 ## Model Evaluation
 
-The models were evaluated using a chronological holdout test set.
+The archived comparison below used a position-based holdout after sorting by store, product and date. See the chronological re-evaluation above for the corrected protocol.
 
 The following metrics were considered:
 
